@@ -1,0 +1,130 @@
+@if (loading()) {
+  <p class="loading">Loading order…</p>
+}
+
+@if (order(); as o) {
+  <div class="order-detail">
+    <div class="detail-header">
+      <h2>{{ o.name }}</h2>
+      @if (auth.isAdmin()) {
+        <div class="header-actions">
+          <a [routerLink]="['/orders', o.id, 'edit']" class="btn btn-primary">Edit</a>
+        </div>
+      }
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-img">
+        @if (o.hasScreenshot) {
+          <img [src]="screenshotUrl()" alt="Screenshot" />
+        } @else {
+          <div class="no-img">No Screenshot</div>
+        }
+      </div>
+
+      <div class="detail-info">
+        <div class="info-row">
+          <span class="label">Total items:</span>
+          <strong>{{ o.totalItems }}</strong>
+        </div>
+        <div class="info-row">
+          <span class="label">Items taken:</span>
+          <strong>{{ o.itemsTaken }}</strong>
+        </div>
+        <div class="info-row">
+          <span class="label">Items sent:</span>
+          <strong>{{ o.itemsSent }}</strong>
+        </div>
+        <div class="info-row">
+          <span class="label">Created:</span>
+          {{ o.createdAt | date:'medium' }}
+        </div>
+        @if (o.etaDate) {
+          <div class="info-row">
+            <span class="label">ETA:</span>
+            {{ o.etaDate | date:'mediumDate' }}
+          </div>
+        }
+        @if (o.modelFileLink) {
+          <div class="info-row">
+            <span class="label">Model file:</span>
+            <a [href]="o.modelFileLink" target="_blank" rel="noopener">Download</a>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (o.description) {
+      <div class="description">
+        <h3>Description</h3>
+        <pre>{{ o.description }}</pre>
+      </div>
+    }
+
+    <!-- Take order / Commit section -->
+    @if (o.isActive && !hasExistingCommitment) {
+      <div class="commit-section">
+        <h3>Take items to print</h3>
+        <p>{{ availableItems }} item(s) available</p>
+        <div class="commit-form">
+          <input type="number" [(ngModel)]="commitQty" min="1" />
+          <button class="btn btn-primary" (click)="commit()">Commit to Print</button>
+        </div>
+      </div>
+    }
+
+    <!-- Commitments -->
+    @if (allCommitments.length > 0) {
+      <div class="commitments-section">
+        <h3>Commitments</h3>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Email</th>
+              <th>Committed</th>
+              <th>Printed</th>
+              <th>Sent</th>
+              <th>Tracking IDs</th>
+              <th>Updated</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (c of allCommitments; track c.id) {
+              <tr>
+                @if (editingCommitment === c.id) {
+                  <td>{{ c.userNickname }}</td>
+                  <td>{{ c.userEmail }}</td>
+                  <td><input type="number" [(ngModel)]="editForm.itemsCommitted" min="1" class="input-sm" /></td>
+                  <td><input type="number" [(ngModel)]="editForm.itemsPrinted" min="0" [max]="c.itemsCommitted" class="input-sm" /></td>
+                  <td><input type="number" [(ngModel)]="editForm.itemsSent" min="0" [max]="editForm.itemsPrinted" class="input-sm" /></td>
+                  <td><input type="text" [(ngModel)]="editForm.trackingIds" class="input-sm" /></td>
+                  <td>{{ c.updatedAt | date:'short' }}</td>
+                  <td>
+                    <button class="btn btn-sm btn-primary" (click)="saveEdit(c)">Save</button>
+                    <button class="btn btn-sm" (click)="cancelEdit()">Cancel</button>
+                  </td>
+                } @else {
+                  <td>{{ c.userNickname }}</td>
+                  <td>{{ c.userEmail }}</td>
+                  <td>{{ c.itemsCommitted }}</td>
+                  <td>{{ c.itemsPrinted }}</td>
+                  <td>{{ c.itemsSent }}</td>
+                  <td>{{ c.trackingIds }}</td>
+                  <td>{{ c.updatedAt | date:'short' }}</td>
+                  <td>
+                    @if (isOwnCommitment(c)) {
+                      <button class="btn btn-sm" (click)="startEdit(c)">Update</button>
+                      <button class="btn btn-sm btn-danger" (click)="archiveCommitment(c)">{{ c.isArchived ? 'Unarchive' : 'Archive' }}</button>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+}

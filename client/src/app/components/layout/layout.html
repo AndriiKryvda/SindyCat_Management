@@ -1,0 +1,27 @@
+<div class="app-shell">
+  <nav class="navbar">
+    <a routerLink="/orders" class="brand">🖨️ Syndicate</a>
+
+    <div class="nav-links">
+      <a routerLink="/orders" routerLinkActive="active">Orders</a>
+      <a routerLink="/my-commitments" routerLinkActive="active">My Commitments</a>
+      @if (auth.isAdmin()) {
+        <a routerLink="/orders/inactive" routerLinkActive="active">Inactive Orders</a>
+        <a routerLink="/users" routerLinkActive="active">Users</a>
+      }
+    </div>
+
+    <div class="nav-right">
+      <span class="user-badge">
+        {{ auth.user()?.nickname }}
+        <span class="role-tag">{{ auth.user()?.role }}</span>
+      </span>
+      <a routerLink="/profile" class="btn-link">Profile</a>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main class="content">
+    <router-outlet />
+  </main>
+</div>

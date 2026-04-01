@@ -1,0 +1,88 @@
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #1e293b;
+  color: #f1f5f9;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+  .brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #38bdf8;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 1rem;
+
+    a {
+      color: #94a3b8;
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+
+      &:hover, &.active {
+        background: #334155;
+        color: #f1f5f9;
+      }
+    }
+  }
+
+  .nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .user-badge {
+    font-size: 0.875rem;
+  }
+
+  .role-tag {
+    background: #38bdf8;
+    color: #0f172a;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .btn-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.875rem;
+    &:hover { color: #f1f5f9; }
+  }
+
+  .btn-logout {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    &:hover { background: #dc2626; }
+  }
+}
+
+.content {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}

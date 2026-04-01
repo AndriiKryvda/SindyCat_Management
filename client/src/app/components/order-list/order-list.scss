@@ -1,0 +1,124 @@
+.order-list-page {
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    h2 { margin: 0; }
+  }
+
+  .loading, .empty {
+    color: #64748b;
+    text-align: center;
+    padding: 2rem;
+  }
+}
+
+.order-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.25rem;
+}
+
+.order-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow .2s;
+
+  &:hover { box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+
+  .card-img {
+    height: 180px;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .no-img {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+  }
+
+  .card-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .card-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #1e293b;
+      text-decoration: none;
+      &:hover { color: #2563eb; }
+    }
+
+    .card-stats {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+  }
+}
+
+/* shared button styles */
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid #cbd5e1;
+  background: white;
+  color: #334155;
+  cursor: pointer;
+
+  &:hover { background: #f1f5f9; }
+
+  &.btn-primary {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+    &:hover { background: #1d4ed8; }
+  }
+
+  &.btn-warn {
+    background: #f59e0b;
+    color: white;
+    border-color: #f59e0b;
+    &:hover { background: #d97706; }
+  }
+
+  &.btn-sm {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,63 @@
+<div class="page-header">
+  <h2>My Commitments</h2>
+  <button class="btn btn-sm" (click)="toggleView()">
+    {{ showArchived ? 'Show Active' : 'Show Archived' }}
+  </button>
+</div>
+
+@if (loading()) {
+  <p class="loading">Loading…</p>
+}
+
+@if (!loading() && commitments().length === 0) {
+  <p class="empty">{{ showArchived ? 'No archived commitments.' : 'You have no commitments yet.' }}</p>
+}
+
+@if (commitments().length > 0) {
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Order</th>
+        <th>Committed</th>
+        <th>Printed</th>
+        <th>Sent</th>
+        <th>Tracking IDs</th>
+        <th>Updated</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (c of commitments(); track c.id) {
+        <tr>
+          @if (editingId === c.id) {
+            <td><a [routerLink]="['/orders', c.orderId]">Order #{{ c.orderId }}</a></td>
+            <td>{{ c.itemsCommitted }}</td>
+            <td><input type="number" [(ngModel)]="editForm.itemsPrinted" min="0" [max]="c.itemsCommitted" class="input-sm" /></td>
+            <td><input type="number" [(ngModel)]="editForm.itemsSent" min="0" [max]="editForm.itemsPrinted" class="input-sm" /></td>
+            <td><input type="text" [(ngModel)]="editForm.trackingIds" class="input-sm input-wide" /></td>
+            <td>{{ c.updatedAt | date:'short' }}</td>
+            <td>
+              <button class="btn btn-sm btn-primary" (click)="saveEdit(c)">Save</button>
+              <button class="btn btn-sm" (click)="cancelEdit()">Cancel</button>
+            </td>
+          } @else {
+            <td><a [routerLink]="['/orders', c.orderId]">Order #{{ c.orderId }}</a></td>
+            <td>{{ c.itemsCommitted }}</td>
+            <td>{{ c.itemsPrinted }}</td>
+            <td>{{ c.itemsSent }}</td>
+            <td>{{ c.trackingIds }}</td>
+            <td>{{ c.updatedAt | date:'short' }}</td>
+            <td>
+              @if (showArchived) {
+                <button class="btn btn-sm" (click)="unarchive(c)">Unarchive</button>
+              } @else {
+                <button class="btn btn-sm" (click)="startEdit(c)">Update</button>
+                <button class="btn btn-sm btn-danger" (click)="archive(c)">Archive</button>
+              }
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+}

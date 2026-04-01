@@ -1,0 +1,35 @@
+.profile-page {
+  max-width: 450px;
+
+  h2 { margin-bottom: 1.5rem; }
+}
+
+.card {
+  background: white; padding: 1.5rem; border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 1.25rem;
+
+  h3 { margin: 0 0 1rem; }
+
+  label {
+    display: flex; flex-direction: column; margin-bottom: .75rem;
+    font-weight: 500; font-size: .875rem; color: #334155;
+    input {
+      margin-top: .25rem; padding: .5rem .65rem; border: 1px solid #cbd5e1;
+      border-radius: 6px; font-size: .9rem;
+      &:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56,189,248,.15); }
+      &:disabled { background: #f1f5f9; }
+    }
+  }
+}
+
+.alert {
+  padding: .6rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-size: .875rem;
+  &.alert-success { background: #f0fdf4; color: #16a34a; }
+  &.alert-error { background: #fef2f2; color: #dc2626; }
+}
+
+.btn {
+  display: inline-block; padding: .5rem 1rem; border-radius: 6px; font-size: .875rem; font-weight: 500;
+  border: 1px solid #cbd5e1; background: white; color: #334155; cursor: pointer;
+  &.btn-primary { background: #2563eb; color: white; border-color: #2563eb; &:hover { background: #1d4ed8; } }
+}

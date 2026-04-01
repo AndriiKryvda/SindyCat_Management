@@ -1,0 +1,10 @@
+node_modules/
+dist/
+bin/
+obj/
+.angular/
+Uploads/
+*.user
+*.suo
+.vs/
+client/.vscode/

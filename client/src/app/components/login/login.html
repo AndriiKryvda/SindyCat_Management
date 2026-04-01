@@ -1,0 +1,24 @@
+<div class="login-wrapper">
+  <form class="login-card" (ngSubmit)="onSubmit()">
+    <h1>🖨️ PrintTracker</h1>
+    <p class="subtitle">Sign in to manage 3D print orders</p>
+
+    @if (error()) {
+      <div class="error-msg">{{ error() }}</div>
+    }
+
+    <label>
+      Email
+      <input type="email" [(ngModel)]="email" name="email" required autofocus />
+    </label>
+
+    <label>
+      Password
+      <input type="password" [(ngModel)]="password" name="password" required />
+    </label>
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Signing in…' : 'Sign In' }}
+    </button>
+  </form>
+</div>

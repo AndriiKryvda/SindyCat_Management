@@ -1,0 +1,76 @@
+<div class="user-mgmt">
+  <div class="page-header">
+    <h2>User Management</h2>
+    <button class="btn btn-primary" (click)="openCreate()">+ Add User</button>
+  </div>
+
+  @if (showForm) {
+    <div class="form-card">
+      <h3>{{ editingUser ? 'Edit User' : 'New User' }}</h3>
+      <form (ngSubmit)="save()">
+        @if (!editingUser) {
+          <label>
+            Email *
+            <input type="email" [(ngModel)]="form.email" name="email" required />
+          </label>
+        }
+        <label>
+          Nickname *
+          <input type="text" [(ngModel)]="form.nickname" name="nickname" required />
+        </label>
+        <label>
+          Password {{ editingUser ? '(leave blank to keep current)' : '*' }}
+          <input type="password" [(ngModel)]="form.password" name="password" [required]="!editingUser" minlength="8" />
+        </label>
+        <label>
+          Role
+          <select [(ngModel)]="form.role" name="role">
+            <option value="User">User</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save</button>
+          <button type="button" class="btn" (click)="cancel()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="loading">Loading…</p>
+  }
+
+  @if (!loading()) {
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Nickname</th>
+          <th>Role</th>
+          <th>Active</th>
+          <th>Created</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (u of users(); track u.id) {
+          <tr [class.inactive-row]="!u.isActive">
+            <td>{{ u.email }}</td>
+            <td>{{ u.nickname }}</td>
+            <td>{{ u.role }}</td>
+            <td>{{ u.isActive ? 'Yes' : 'No' }}</td>
+            <td>{{ u.createdAt | date:'mediumDate' }}</td>
+            <td class="actions">
+              <button class="btn btn-sm" (click)="openEdit(u)">Edit</button>
+              <button class="btn btn-sm" [class.btn-warn]="u.isActive" [class.btn-primary]="!u.isActive"
+                      (click)="toggleActive(u)">
+                {{ u.isActive ? 'Deactivate' : 'Activate' }}
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

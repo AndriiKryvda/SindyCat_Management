@@ -1,0 +1,48 @@
+<div class="form-page">
+  <h2>{{ isEdit ? 'Edit Order' : 'New Order' }}</h2>
+
+  <form (ngSubmit)="submit()" class="order-form">
+    <label>
+      Name *
+      <input type="text" [(ngModel)]="form.name" name="name" required />
+    </label>
+
+    <label>
+      Screenshot (JPEG/PNG)
+      <input type="file" accept=".jpg,.jpeg,.png" (change)="onFileSelect($event)" />
+    </label>
+
+    @if (screenshotPreviewUrl) {
+      <div class="screenshot-preview">
+        <img [src]="screenshotPreviewUrl" alt="Screenshot preview" />
+      </div>
+    }
+
+    <label>
+      3D Model File Link
+      <input type="url" [(ngModel)]="form.modelFileLink" name="modelFileLink" placeholder="https://..." />
+    </label>
+
+    <label>
+      Description
+      <textarea [(ngModel)]="form.description" name="description" rows="5"></textarea>
+    </label>
+
+    <label>
+      Number of items to print *
+      <input type="number" [(ngModel)]="form.totalItems" name="totalItems" min="1" required />
+    </label>
+
+    <label>
+      ETA Date
+      <input type="date" [(ngModel)]="form.etaDate" name="etaDate" />
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : (isEdit ? 'Update Order' : 'Create Order') }}
+      </button>
+      <a routerLink="/orders" class="btn">Cancel</a>
+    </div>
+  </form>
+</div>

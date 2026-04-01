@@ -1,0 +1,54 @@
+<div class="order-list-page">
+  <div class="page-header">
+    <h2>{{ inactive ? 'Inactive Orders' : 'Orders' }}</h2>
+    @if (auth.isAdmin() && !inactive) {
+      <a routerLink="/orders/new" class="btn btn-primary">+ New Order</a>
+    }
+  </div>
+
+  @if (loading()) {
+    <p class="loading">Loading orders…</p>
+  }
+
+  @if (!loading() && orders().length === 0) {
+    <p class="empty">No orders found.</p>
+  }
+
+  <div class="order-grid">
+    @for (order of orders(); track order.id) {
+      <div class="order-card">
+        <div class="card-img">
+          @if (order.hasScreenshot) {
+            <img [src]="screenshotUrl(order)" alt="Screenshot" />
+          } @else {
+            <div class="no-img">No Image</div>
+          }
+        </div>
+        <div class="card-body">
+          <a [routerLink]="['/orders', order.id]" class="card-title">{{ order.name }}</a>
+          <div class="card-stats">
+            <span>Total: <strong>{{ order.totalItems }}</strong></span>
+            <span>Taken: <strong>{{ order.itemsTaken }}</strong></span>
+            <span>Sent: <strong>{{ order.itemsSent }}</strong></span>
+          </div>
+          <div class="card-meta">
+            <span>Created: {{ order.createdAt | date:'mediumDate' }}</span>
+            @if (order.etaDate) {
+              <span>ETA: {{ order.etaDate | date:'mediumDate' }}</span>
+            }
+          </div>
+          @if (auth.isAdmin()) {
+            <div class="card-actions">
+              @if (!inactive) {
+                <a [routerLink]="['/orders', order.id, 'edit']" class="btn btn-sm">Edit</a>
+                <button class="btn btn-sm btn-warn" (click)="hide(order)">Hide</button>
+              } @else {
+                <button class="btn btn-sm btn-primary" (click)="restore(order)">Restore</button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>
