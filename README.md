@@ -1,4 +1,4 @@
-# 🖨️ PrintTracker
+# 🖨️ 3D PrintTracker
 
 A web portal for managing 3D print orders. Administrators publish print jobs; Users with 3D printers claim items, report progress, and log shipment tracking IDs.
 
